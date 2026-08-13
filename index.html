@@ -275,3 +275,238 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprenda Guitarra - Portal Completo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #ff9800;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+
+    /* Navegação Principal */
+    nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    nav button {
+      background-color: #2a2a2a;
+      color: #fff;
+      border: 2px solid #ff9800;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover, nav button.active-nav {
+      background-color: #ff9800;
+      color: #1a1a1a;
+    }
+
+    /* Estilo dos Containers / Páginas */
+    .page {
+      display: none;
+      background-color: #2a2a2a;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group button {
+      background-color: #333;
+      color: #fff;
+      border: 2px solid #e019ff;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-group button:hover, .btn-group button.active {
+      background-color: #9211e3;
+      color: #ffffff;
+    }
+
+    /* Desenho da Escala do Violão/Guitarra */
+    .fretboard {
+      display: grid;
+      grid-template-rows: repeat(6, 30px);
+      background-color: #5c3a21;
+      border-left: 8px solid #d4af37; /* Pestana */
+      border-right: 2px solid #666;
+      border-radius: 4px;
+      position: relative;
+      margin: 20px 0;
+      padding: 5px 0;
+    }
+
+    .string {
+      border-bottom: 2px solid #aaa;
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .string:last-child {
+      border-bottom: none;
+    }
+
+    .fret {
+      width: 25%;
+      height: 100%;
+      border-right: 3px solid #888; /* Trastes */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .note {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #e91e63;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    .chord-info {
+      background-color: #1a1a1a;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .chord-info h3 {
+      margin-top: 0;
+      color: #ff9800;
+    }
+
+    .chord-info ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #ddd;
+    }
+
+    /* Estilização das Páginas Adicionais e Imagens */
+    .guitar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .guitar-card {
+      background-color: #1a1a1a;
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .guitar-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .guitar-card h4 {
+      color: #ff9800;
+      margin: 10px 0 5px 0;
+    }
+
+    .guitar-card p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎸 Portal do Guitarrista</h1>
+  
+  <nav>
+    <button onclick="switchTab('page-acordes')" class="active-nav" id="nav-acordes">Acordes</button>
+    <button onclick="switchTab('page-modelos')" id="nav-modelos">Modelos de Guitarra</button>
+    <button onclick="switchTab('page-galeria')" id="nav-galeria">Galeria</button>
+  </nav>
+
+  <div id="page-acordes" class="page active-page">
+    <h2>Acordes Básicos</h2>
+    <p>Selecione um acorde abaixo para ver a posição dos dedos no braço do instrumento:</p>
+
+    <div class="btn-group">
+      <button onclick="showChord('C')" class="active">Dó (C)</button>
+      <button onclick="showChord('G')">Sol (G)</button>
+      <button onclick="showChord('Am')">Lá Menor (Am)</button>
+      <button onclick="showChord('E')">Mi (E)</button>
+    </div>
+
+    <h3 id="chord-name">Dó Maior (C)</h3>
+
+    <div class="fretboard" id="fretboard"></div>
+
+    <div class="chord-info">
+      <h3>Como tocar:</h3>
+      <ul id="instructions"></ul>
+    </div>
+  </div>
+
+  <div id="page-modelos" class="page">
+    <h2>Modelos Clássicos de Guitarra</h2>
+    <p>Conheça os formatos mais emblemáticos da história da música:</p>
+
+    <div class="guitar-grid">
+      <div class="guitar-card">
+        <img src="
